@@ -16,6 +16,6 @@ jobs:
          username: ${{ secrets.DOCKER_USERNAME }}
          password: ${{ secrets.DOCKER_PASSWORD }}
      - name: Build Docker image 
-       run: docker build -t NyAinaValisoa297/docker_with_cloud:latest .
+       run: docker build -t nyainaavotry/docker_with_cloud:latest .
      - name: Push Docker image 
-       run: docker push NyAinaValisoa297/docker_with_cloud:latest
+       run: docker push nyainaavotry/docker_with_cloud:latest
