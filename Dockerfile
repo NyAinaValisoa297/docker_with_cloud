@@ -1,0 +1,9 @@
+FROM httpd:alpine
+
+# WORKDIR 
+
+COPY index.html /usr/local/apache2/htdocs/
+
+EXPOSE 80
+
+CMD ["httpd" , "-D" , "FOREGROUND"]
