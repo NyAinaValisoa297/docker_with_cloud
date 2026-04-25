@@ -28,6 +28,6 @@ jobs:
      - name: stop old container
        run: docker stop docker_with_cloud; exit 0 #container
        name: remove old container
-       run: docker remove docker_with_cloud; exit 0 
+       run: docker rm docker_with_cloud; exit 0 
      - name: run new container 
        run: docker run -d -p 8080:80 --name docker_with_cloud nyainaavotry/docker_with_cloud:latest
