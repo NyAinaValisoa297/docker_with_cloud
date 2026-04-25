@@ -19,3 +19,13 @@ jobs:
        run: docker build -t nyainaavotry/docker_with_cloud:latest .
      - name: Push Docker image 
        run: docker push nyainaavotry/docker_with_cloud:latest
+  deploy: 
+    runs-on: self-hosted
+    needs: build
+    steps: 
+     - name: pull image
+       run: docker pull nyainaavotry/docker_with_cloud:latest #image 
+     - name: stop old container
+       run: docker stop docker_with_cloud || true #container
+     - name: run new container 
+       run: docker run -d -p 8080:80 --name docker_with_cloud nyainaavotry/docker_with_cloud:latest
